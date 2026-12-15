@@ -22,9 +22,14 @@ captures/
 # tools/blender/solve 脚本的中间文件（抽出的帧、对比图）
 scratch/
 
-# 本地专用的原片衍生资产（字标、Logo、标签贴图、.blend）
-assets/local/
-
-# 从原片描下来的版面数据和标签脚本，和 assets/local 一样只留本地
-tools/blender/cassette_layout.py
-tools/blender/label_texture.py
+# 本地专用的原片衍生资产（立绘、字标、Logo、实拍、烘焙贴图）。
+# 例外：档案盒的 Blender 工程、导出的模型和它要读的贴图、透射比数据放进仓库，烘焙结果（bake_*）不放
+assets/local/*
+!assets/local/.gdignore
+!assets/local/cassette/
+assets/local/cassette/*
+!assets/local/cassette/cassette.blend
+!assets/local/cassette/cassette.glb
+!assets/local/cassette/label.png
+!assets/local/cassette/frost_preview.png
+!assets/local/cassette/reels_T.json

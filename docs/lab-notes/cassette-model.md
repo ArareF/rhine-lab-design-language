@@ -6,8 +6,8 @@
 
 | 路径 | 内容 |
 |---|---|
-| `assets/local/cassette/cassette.blend` | 模型和两个场景（IP 衍生物，不进仓库）。**配方第七轮起现在的正式文件是副本 `cassette_r7.blend`**：用户的 Blender 开着 `cassette.blend`，不能覆盖，等关掉后主会话换回来。重建、烘焙、导出都打开副本 |
-| `assets/local/cassette/reels_T.json`、`label.png`、`frost_preview.png` | 卷盘透射图、标签贴图、Material Preview 的磨砂贴图（原片衍生，不进仓库） |
+| `assets/local/cassette/cassette.blend` | 模型和两个场景，是配方第七轮以后的正式文件（在仓库里）。第七轮时它在用户的 Blender 里开着，改动先做在副本 `cassette_r7.blend` 上，2026-12-15 换回成这个名字；之前的旧版改名 `cassette_pre_r7.blend` 留在本地 |
+| `assets/local/cassette/reels_T.json`、`label.png`、`frost_preview.png` | 卷盘透射图、标签贴图、Material Preview 的磨砂贴图（在仓库里） |
 | `tools/blender/build_all.py` | 一次重建整个文件，幂等，约 4 秒。依次调 `build_cassette.py`、`build_shot_0026.py`、`look.py` |
 | `tools/blender/cassette_layout.py` | 盒面版面数据，所有尺寸的单一来源 |
 | `tools/blender/cassette_materials.py` | 材质配方的单一来源（Cycles + EEVEE 预览两个输出） |

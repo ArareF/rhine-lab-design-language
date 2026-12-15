@@ -167,7 +167,7 @@ Godot 没有真透射，软影、光在树脂里散开、透过端面看到后�
   - **不要直接改 `project.godot`**：编辑器会覆盖它。项目设置走 MCP 的 `project_manage settings_set`。
 - 4.7 官方类参考已导出为 XML：`<本地临时目录>\godot-doc\doc\classes\`。查 API 用它，不要猜字段名。
 - Blender 5.2.3：`C:\Program Files\Blender Foundation\Blender 5.2\blender.exe`，命令行 `-b --python` 可用，Cycles 能用 OptiX 调 4060 Ti。Blender MCP 也已连接。
-- 档案盒模型：`assets/local/cassette/cassette.glb`（原片衍生，不进仓库），Blender 重建（`docs/lab-notes/cassette-model.md`），`tools/blender/export_glb.py` 导出。
+- 档案盒模型：`assets/local/cassette/cassette.glb`（在仓库里），Blender 重建（`docs/lab-notes/cassette-model.md`），`tools/blender/export_glb.py` 导出。
   - 宽 5（x ±2.5）、高 10/3（y 0→3.333）、厚 0.25（z ±0.125），正面朝 +z。PC 坐标：x = PC_x/600 − 2.5，y = (2000 − PC_y)/600，z = (h − 75)/600。
   - `assets/local` 带 `.gdignore`，`load()` 读不到，`ArchiveCassette.model_meshes()` 运行时用 `GLTFDocument` 读，抽出盒和阵列共用。
   - 24 个物件，按材质名换配方：

@@ -112,7 +112,7 @@ PYTHONIOENCODING=utf-8 PYTHONUTF8=1 "$S/venv/Scripts/python.exe" tools/blender/s
 - **其他镜头**（低通 σ2 后和改动前的截图比）：`cassette_frosted`、`cassette_clear`、`panel` 平均差 0.00；`glass_test` 0.00；`array` 0.23（抖动，最大 3.7）。切镜头后 `film_finish` 的覆盖恢复，`panel` 没变（实测，先加载 `array_0026` 再加载 `panel`）。
 - 文件没有、盒子数对不上都按方案报错，不回退（实测）。
 
-用法（从项目根目录，`blender` 是完整路径）。**第七轮改了三处**：现在的正式文件是副本 `cassette_r7.blend`（用户开着 `cassette.blend`，等关掉后主会话换回来）；`--assemble` 默认出 `bake_0026_base.png`，再 `--lines` 乘刻线才是 Godot 读的 `bake_0026.png`；第二遍的盒子按新的淡出重新选过。下面这段是第六轮的原样，第七轮的命令见 `cassette-recipe7.md` 的阶段 2。
+用法（从项目根目录，`blender` 是完整路径）。**第七轮改了三处**：当时的正式文件是副本 `cassette_r7.blend`（现在已换回 `cassette.blend`）；`--assemble` 默认出 `bake_0026_base.png`，再 `--lines` 乘刻线才是 Godot 读的 `bake_0026.png`；第二遍的盒子按新的淡出重新选过。下面这段是第六轮的原样，第七轮的命令见 `cassette-recipe7.md` 的阶段 2。
 
 ```bash
 blender -b assets/local/cassette/cassette.blend -P tools/blender/export_glb.py                         # UV 规则变了才要
@@ -243,7 +243,7 @@ blender -b -P tools/blender/bake_shot.py -- --assemble --pulled
 
 配方改了：导光盒整块亮，盒面的线在拼图集时乘。方案、证据、数字见 `cassette-recipe7.md`。和上面不同的地方：
 
-- **现在的正式文件是副本 `cassette_r7.blend`**，用户开着 `cassette.blend`，等关掉后主会话换回来。
+- **当时的正式文件是副本 `cassette_r7.blend`**，用户开着 `cassette.blend`。2026-12-15 已换回：现在的 `cassette.blend` 就是第七轮的版本。
 - **多一步**：`--assemble` 出 `bake_0026_base.png`（`bake_0026_pulled_base.png`），`--lines` 乘线才是 Godot 读的 `bake_0026.png`（`bake_0026_pulled.png`）。调线只重跑 `--lines`，参数在 `tools/blender/bake_lines_0026.json`。线的比例用到屏幕淡出系数，淡出重新拟合后要重跑。
 - 第六轮的产物改名加 `_v6`，留着对比。
 - `baked_light_0026` 重新拟合：`fade_center` (0.695, 0.263)，`fade_axes` (0.386, 1.215, 0.645, 0.269)，`fade_power` 2.420，`fade_range` (0.109, 1.045)。

@@ -6,7 +6,7 @@ extends Node3D
 ## PC 坐标（盒面左上为原点，h 是距盒背的高度，1 单位 = 600 PC）：x = PC_x/600 − 2.5，y = (2000 − PC_y)/600，z = (h − 75)/600。
 ## clarity 是揭示进度：0 磨砂（加密），1 清晰（已解密），自上而下羽化（见 glass_cover.gdshader）。
 
-## 模型是原片衍生物，不进仓库，不能 preload。assets/local 带 .gdignore（里面有 .blend 和贴图，不让编辑器导入），
+## 模型是原片衍生物，运行时才读，不能 preload。assets/local 带 .gdignore（里面有 .blend 和贴图，不让编辑器导入），
 ## 所以这里不走 load()，运行时用 GLTFDocument 直接读 GLB
 const MODEL_PATH := "res://assets/local/cassette/cassette.glb"
 const MODEL_HELP := "在项目根目录运行：blender -b assets/local/cassette/cassette.blend -P tools/blender/export_glb.py"

@@ -1,4 +1,4 @@
-# 量卷盘的透射比：35.0s 校正图按极坐标采样，除以盒面颜色（线性空间），写成 assets/local/cassette/reels_T.json（原片衍生数据，不进仓库）。
+# 量卷盘的透射比：35.0s 校正图按极坐标采样，除以盒面颜色（线性空间），写成 assets/local/cassette/reels_T.json。
 # 建模时把它写到扁平环网格的顶点色上。只存低分辨率的色调，线和边由几何负责。
 # 用法：python measure_reels.py <rect_base35.png>
 import json, os, sys

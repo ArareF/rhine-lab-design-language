@@ -1,6 +1,6 @@
 # 把 cassette.blend 里的专辑盒导出成 Godot 用的 GLB，不存 .blend。从项目根目录运行：
 #   "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" -b assets/local/cassette/cassette.blend -P tools/blender/export_glb.py
-# 输出 assets/local/cassette/cassette.glb（原片衍生，不进仓库）。Godot 怎么读它见 lab/archive_cassette.gd。
+# 输出 assets/local/cassette/cassette.glb。Godot 怎么读它见 lab/archive_cassette.gd。
 #
 # 导出前在内存里改三件事（配方和文件都不动）：
 # 1. 盖板应用 Bevel，删掉内腔那个独立的壳：Godot 里盖板只画外表面（docs/GLASS.md §3）。方块安装槽连在外壳上，会留下。

@@ -4,7 +4,7 @@
 
 复刻是手段，目的是吃透这套语言：磨砂树脂和多层玻璃的通透感、逆光的高调影棚、宽体大写的标签式排版、有节奏的动效。
 
-> 这是粉丝的学习项目，和鹰角网络没有关系。原片视频、立绘、科室字标、Logo 这些素材都不在仓库里，下面的对比图除外。
+> 这是粉丝的学习项目，和鹰角网络没有关系。原片视频、立绘、科室字标、Logo 这些素材都不在仓库里；仓库里只有下面的对比图，和照原片重建的档案盒模型。
 
 ## 对比
 
@@ -48,7 +48,20 @@
 1. 用 Godot 打开这个文件夹，第一次打开会导入一会儿。
 2. 按 F5 运行展示场景。← → 翻页，`D` 切亮暗，`T` 切换原片节奏和交互节奏，`R` 重播。
 
-`lab/` 的镜头要用到从原片抽出来的帧、抠出来的立绘和字标。这些素材按版权只留在作者本地，所以克隆下来以后，大多数镜头出不来原样的画面。Blender 那部分也一样：建模、烘焙、解算的脚本都在 `tools/blender/`，但照原片重建的档案盒模型、描下来的盒面版面，以及约 8 GB 的烘焙贴图都不在仓库里，脚本只能看，不能直接重跑。想看复刻是怎么做的，读 `docs/lab-notes/` 里的记录更直接。
+`lab/` 的镜头要用到从原片抽出来的帧、抠出来的立绘和字标。这些素材按版权只留在作者本地，所以克隆下来以后，大多数镜头出不来原样的画面。想看复刻是怎么做的，读 `docs/lab-notes/` 里的记录更直接。
+
+### Blender 档案盒
+
+档案盒是在 Blender 5.2 里照原片重建的，工程文件和模型都在仓库里：
+
+| 文件 | 内容 |
+|---|---|
+| `assets/local/cassette/cassette.blend` | Blender 工程：`Box`（单个盒子）和 `Shot_0026`（0:26 的阵列镜头，带灯和相机）两个场景 |
+| `assets/local/cassette/cassette.glb` | 导出给 Godot 的模型 |
+| `assets/local/cassette/label.png`、`frost_preview.png`、`reels_T.json` | 标签贴图、材质预览用的磨砂贴图、卷盘透射比 |
+| `tools/blender/` | 重建、导出、烘焙的脚本。`cassette_layout.py` 是盒面版面，`build_all.py` 从它重建整个工程 |
+
+烘焙出来的光照贴图（约 8 GB）不在仓库里，要的话用 `tools/blender/bake_shot.py` 自己烘，用法写在脚本开头和 [docs/lab-notes/cassette-bake.md](docs/lab-notes/cassette-bake.md)。所有命令都在项目根目录下运行。`tools/blender/solve/` 里那些从原片反算结构、机位、光照的脚本要用原片帧，仓库里没有，只能看。
 
 ## 制作过程
 
@@ -112,4 +125,4 @@
 
 代码和文档用 [MIT](LICENSE)。`addons/vitrine/fonts/` 里的字体用 SIL OFL 1.1，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-《明日方舟》及其中的角色、名称、文案归鹰角网络所有。`lab/` 里出现的原片字幕和版面数据，以及 `docs/images/compare/` 里的对比图，都只为学习和对照，不在 MIT 许可范围内。
+《明日方舟》及其中的角色、名称、文案归鹰角网络所有。`lab/` 里出现的原片字幕和版面数据、`docs/images/compare/` 里的对比图、照原片重建的档案盒（`assets/local/cassette/` 里的文件和 `tools/blender/cassette_layout.py`、`label_texture.py`），都只为学习和对照，不在 MIT 许可范围内。
