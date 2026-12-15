@@ -4,7 +4,32 @@
 
 复刻是手段，目的是吃透这套语言：磨砂树脂和多层玻璃的通透感、逆光的高调影棚、宽体大写的标签式排版、有节奏的动效。
 
-> 这是粉丝的学习项目，和鹰角网络没有关系。原片画面、立绘、科室字标、Logo 都不在仓库里。
+> 这是粉丝的学习项目，和鹰角网络没有关系。原片视频、立绘、科室字标、Logo 这些素材都不在仓库里，下面的对比图除外。
+
+## 对比
+
+每张图左边是原片，右边是复刻，取的是同一时刻。
+
+**档案阵列**（0:24）
+![档案阵列](docs/images/compare/01-array.jpg)
+
+**档案盒解密后**（0:33）
+![档案盒](docs/images/compare/02-cassette.jpg)
+
+**创始人**（1:15）
+![创始人](docs/images/compare/03-founder.jpg)
+
+**结构科面板**（1:38）
+![结构科](docs/images/compare/04-stru.jpg)
+
+**能源科面板**（2:05）
+![能源科](docs/images/compare/05-nrg.jpg)
+
+**无限环组织架构**（3:40）
+![无限环](docs/images/compare/06-infinity.jpg)
+
+**暗色双环**（4:53）
+![暗色双环](docs/images/compare/07-dark.jpg)
 
 ## 里面有什么
 
@@ -47,4 +72,4 @@
 
 代码和文档用 [MIT](LICENSE)。`addons/vitrine/fonts/` 里的字体用 SIL OFL 1.1，见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-《明日方舟》及其中的角色、名称、文案归鹰角网络所有。`lab/` 里出现的原片字幕和版面数据只为学习和对照，不在 MIT 许可范围内。
+《明日方舟》及其中的角色、名称、文案归鹰角网络所有。`lab/` 里出现的原片字幕和版面数据，以及 `docs/images/compare/` 里的对比图，都只为学习和对照，不在 MIT 许可范围内。

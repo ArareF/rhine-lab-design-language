@@ -26,7 +26,8 @@
 ## 约定
 
 - 脚本用带类型的 GDScript；文档和注释用简体中文。
-- 原片帧和原片衍生素材（立绘、字标、Logo）只在本地使用，不进仓库，不进导出包。
+- 原片帧和原片衍生素材（立绘、字标、Logo）只在本地使用，不进仓库，不进导出包。唯一的例外是 README 用的左右对比图 `docs/images/compare/`。
+- 仓库已公开在 GitHub（`origin`，`main` 分支）。提交前确认没有本机绝对路径，也没有带上 `addons/godot_ai` 改过的 `project.godot`。
 - `addons/godot_ai/` 是本机的 MCP 开发插件，不进仓库。
 - 截图验证：`tools/capture.sh <镜头名>` 生成 1920×1080 截图到 `captures/`，再和 `reference/frames/` 里对应的金帧并排对比。
 - 整理代码（不该改画面的改动）：改之前之后各跑 `tools/regress.sh capture`，再 `compare`，用法和验收标准见 `docs/LIBRARY.md`「回归办法」。
