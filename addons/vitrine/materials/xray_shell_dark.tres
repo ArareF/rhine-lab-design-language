@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/xray_shell_dark.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/strength = 1.0
+shader_parameter/density = 0.08
+shader_parameter/grazing_floor = 0.14
+shader_parameter/scatter_color = Color(0.62, 0.6, 0.57, 1)
+shader_parameter/light_direction = Vector3(0, -1, 0.4)
+shader_parameter/back_light = 0.35
+shader_parameter/stripe_count = 0.0
+shader_parameter/stripe_fill = 0.5
+shader_parameter/band_count = 14.0
+shader_parameter/band_strength = 0.6

@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/grid_floor.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/opacity = 1.0
+shader_parameter/background_color = Color(0, 0, 0, 1)
+shader_parameter/floor_color = Color(0.002, 0.002, 0.002, 1)
+shader_parameter/line_color = Color(0.13, 0.13, 0.13, 1)
+shader_parameter/line_edge_color = Color(0.022, 0.022, 0.022, 1)
+shader_parameter/cell_size = 0.16667
+shader_parameter/line_width = 0.016
+shader_parameter/edge_width = 0.03
+shader_parameter/reveal_radius = 1000.0
+shader_parameter/reveal_soft = 2.0
+shader_parameter/reveal_outside = 0.0
+shader_parameter/far_fade = Vector2(13, 22)

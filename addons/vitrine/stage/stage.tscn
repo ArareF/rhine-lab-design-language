@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/vitrine/stage/stage.gd" id="1_stage"]
+[ext_resource type="Shader" uid="uid://cgbbqrjjmbpw7" path="res://addons/vitrine/post/film_finish.gdshader" id="2_film"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_film"]
+shader = ExtResource("2_film")
+
+[node name="VtStage" type="Control" unique_id=1546799706]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stage")
+
+[node name="View3D" type="SubViewport" parent="." unique_id=1129009582]
+own_world_3d = true
+msaa_3d = 2
+use_hdr_2d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Stage" type="SubViewport" parent="." unique_id=44621730]
+disable_3d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Film" type="TextureRect" parent="Stage" unique_id=924788044]
+material = SubResource("ShaderMaterial_film")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Flat" type="Control" parent="Stage" unique_id=586358788]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="Display" type="TextureRect" parent="." unique_id=1036589899]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5

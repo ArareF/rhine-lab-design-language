@@ -1,0 +1,108 @@
+{
+ "no_old_gold": true,
+ "glow": [
+  {
+   "plate": "2,0",
+   "kind": "sheet",
+   "h": 2,
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "strength": 0.3
+  },
+  {
+   "plate": "0,0",
+   "kind": "sheet",
+   "h": 2,
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "strength": 0.3
+  },
+  {
+   "plate": "-1,0",
+   "kind": "sheet",
+   "h": 2,
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "strength": 0.3
+  },
+  {
+   "plate": "3,0",
+   "kind": "sheet",
+   "h": 2,
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "strength": 0.3
+  },
+  {
+   "plate": "pulled",
+   "kind": "sheet",
+   "h": 2,
+   "color": [
+    1.0,
+    0.7,
+    0.42
+   ],
+   "strength": 0.3,
+   "ramp": [
+    2.2,
+    2.7
+   ]
+  }
+ ],
+ "line_post": {
+  "shift_y": -2.5,
+  "vertical": 0.5,
+  "depth_pulled": 0.03,
+  "near_edge": [
+   122.0,
+   146.0
+  ],
+  "depth_edge": 0.25,
+  "lines": [
+   [
+    "PATH_A",
+    8.0,
+    1.0
+   ],
+   [
+    "PILL_SLOT",
+    8.0,
+    1.0
+   ],
+   [
+    "PANEL_OUTER",
+    8.0,
+    0.6
+   ],
+   [
+    "PANEL_INNER",
+    6.0,
+    0.3
+   ],
+   [
+    "RIM_TOP",
+    6.0,
+    0.8
+   ]
+  ],
+  "tint0": 0.02,
+  "tint1": 0.3,
+  "x_ramp": [
+   1700.0,
+   2300.0,
+   0.45
+  ]
+ }
+}

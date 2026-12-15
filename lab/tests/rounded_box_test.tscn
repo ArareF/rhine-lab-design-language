@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://c8vrj2ikxd6p2"]
+
+[ext_resource type="Script" uid="uid://bucnalcqpgx5q" path="res://addons/vitrine/mesh/rounded_box_mesh.gd" id="1_rbox"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+process_mode = 1
+radiance_size = 5
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+tonemap_mode = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chrome"]
+albedo_color = Color(0.92, 0.92, 0.94, 1)
+metallic = 1.0
+roughness = 0.1
+
+[sub_resource type="PrimitiveMesh" id="RoundedBox_panel"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = SubResource("StandardMaterial3D_chrome")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_rbox")
+size = Vector3(16, 10, 0.35)
+radius = 0.08
+
+[sub_resource type="PrimitiveMesh" id="RoundedBox_bar"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = SubResource("StandardMaterial3D_chrome")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_rbox")
+size = Vector3(7, 0.35, 0.35)
+radius = 0.12
+
+[sub_resource type="PrimitiveMesh" id="RoundedBox_cube"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = SubResource("StandardMaterial3D_chrome")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_rbox")
+size = Vector3(2.2, 2, 1.8)
+radius = 0.35
+
+[sub_resource type="PrimitiveMesh" id="RoundedBox_clamp"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = SubResource("StandardMaterial3D_chrome")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("1_rbox")
+size = Vector3(4, 2.5, 0.3)
+radius = 1.0
+
+[node name="RoundedBoxTest" type="Node3D" unique_id=1231170849]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=30190295]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=668825277]
+transform = Transform3D(0.886349, 0.301884, -0.351072, 0, 0.758226, 0.651992, 0.463018, -0.577892, 0.672053, 0, 12, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="Panel" type="MeshInstance3D" parent="." unique_id=73147339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 5, -3)
+mesh = SubResource("RoundedBox_panel")
+
+[node name="Bar" type="MeshInstance3D" parent="." unique_id=2146103223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 1.2, 1.5)
+mesh = SubResource("RoundedBox_bar")
+
+[node name="Cube" type="MeshInstance3D" parent="." unique_id=1350204742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.2, 0.5)
+mesh = SubResource("RoundedBox_cube")
+
+[node name="ClampCard" type="MeshInstance3D" parent="." unique_id=42300165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.5, 0.5)
+mesh = SubResource("RoundedBox_clamp")
+
+[node name="CamOverview" type="Camera3D" parent="." unique_id=420222425]
+transform = Transform3D(0.83205, -0.100855, 0.545455, 0, 0.983332, 0.181818, -0.5547, -0.151282, 0.818182, 11, 7.5, 17)
+current = true
+fov = 40.0
+
+[node name="CamPanelCorner" type="Camera3D" parent="." unique_id=2068232133]
+transform = Transform3D(0.789352, -0.246564, 0.562254, 0, 0.915811, 0.40161, -0.613941, -0.317011, 0.722897, 6.9, 10.6, -1.55)
+fov = 30.0
+
+[node name="CamCubeCorner" type="Camera3D" parent="." unique_id=967963733]
+transform = Transform3D(0.792624, -0.239336, 0.560772, 0, 0.919735, 0.392541, -0.609711, -0.311137, 0.729004, 6.6, 3.4, 3.5)
+fov = 35.0
+
+[node name="CamBarEnd" type="Camera3D" parent="." unique_id=789109226]
+transform = Transform3D(0.707107, -0.244027, 0.663665, 0, 0.938564, 0.345106, -0.707107, -0.244027, 0.663665, 3.9, 1.85, 2.75)
+fov = 30.0
+
+[node name="CamClampCard" type="Camera3D" parent="." unique_id=1017072243]
+transform = Transform3D(0.794358, -0.257154, 0.550334, 0, 0.905974, 0.423334, -0.60745, -0.336278, 0.719667, -3.1, 4.5, 2.2)
+fov = 35.0

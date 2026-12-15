@@ -1,0 +1,63 @@
+{
+ "说明": "bake_lf.py 的配置：array_motion V 形（24.0s） 这张图集的低频修正，截图是这一刻的定格。limit、fade_floor 是 ln 线性值和 1−f 的下限，ui 是原片 UI 的矩形（x0, x1, y0, y1）。film、out 是原片衍生的，只在本地。outside_taper_px：这一刻在画外的盒子，修正离开画面这么多像素内渐变到 0。R8 正式烘焙版，文件带 final，快速版、M2 的不动（docs/lab-notes/R8-final-bake.md）",
+ "shot": "tools/blender/shots/motion_v.json",
+ "film": "reference/frames/pv_0024.png",
+ "bake": "assets/local/cassette/bake_motion_v_final.png",
+ "out": "assets/local/cassette/bake_motion_v_final_lf.png",
+ "fade_recipe": "lab/materials/baked_light_motion_v_final.tres",
+ "sigma_px": 30.0,
+ "limit": 0.6,
+ "fade_floor": 0.25,
+ "seam_px": 2,
+ "ui": [
+  [
+   40,
+   345,
+   105,
+   235
+  ],
+  [
+   950,
+   1300,
+   495,
+   555
+  ],
+  [
+   70,
+   100,
+   465,
+   585
+  ],
+  [
+   430,
+   455,
+   560,
+   580
+  ],
+  [
+   935,
+   960,
+   465,
+   585
+  ],
+  [
+   1295,
+   1320,
+   465,
+   585
+  ],
+  [
+   935,
+   1920,
+   590,
+   606
+  ],
+  [
+   1570,
+   1880,
+   945,
+   975
+  ]
+ ],
+ "outside_taper_px": 300.0
+}

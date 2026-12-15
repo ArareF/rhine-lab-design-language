@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/frosted_resin_translucent.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/gradient_bottom = 0.0
+shader_parameter/gradient_top = 3.333
+shader_parameter/roughness = 0.6
+shader_parameter/specular = 0.25
+shader_parameter/sss_strength = 0.0
+shader_parameter/wrap = 0.0
+shader_parameter/forward_scale = 0.0
+shader_parameter/diffuse_transmission = 0.0
+shader_parameter/edge_thinning = 0.0
+shader_parameter/face_alpha = 1.0
+shader_parameter/gap_occlusion = 0.0
+shader_parameter/gap_top = 3.333
+shader_parameter/flat_strength = 1.0
+shader_parameter/flat_side_gain = 1.0
+shader_parameter/flat_front = Color(0.4627, 0.4471, 0.4392, 1)
+shader_parameter/flat_top = Color(0.4627, 0.4471, 0.4392, 1)

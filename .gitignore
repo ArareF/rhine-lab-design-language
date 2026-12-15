@@ -1,0 +1,30 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 本地开发工具（Godot MCP 插件，各机器自行安装）
+addons/godot_ai/
+
+# 原片参考帧：只在本地生成，不进仓库（版权素材）
+reference/frames/
+reference/cassette/
+
+# Blender 自动备份
+*.blend1
+*.blend2
+
+# Python 缓存（tools/blender 的脚本运行时生成）
+__pycache__/
+
+# 本地截图与渲染输出
+captures/
+
+# tools/blender/solve 脚本的中间文件（抽出的帧、对比图）
+scratch/
+
+# 本地专用的原片衍生资产（字标、Logo、标签贴图、.blend）
+assets/local/
+
+# 从原片描下来的版面数据和标签脚本，和 assets/local 一样只留本地
+tools/blender/cassette_layout.py
+tools/blender/label_texture.py

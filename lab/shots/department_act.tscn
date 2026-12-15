@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://lab/orbit_mount.gd" id="3_orbit"]
+[ext_resource type="Script" path="res://addons/vitrine/components/screen_plate.gd" id="4_plate"]
+[ext_resource type="Script" path="res://addons/vitrine/components/card_chain.gd" id="5_chain"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/card_resin.tres" id="6_resin"]
+[ext_resource type="Script" path="res://lab/department_timeline.gd" id="7_timeline"]
+[ext_resource type="PackedScene" path="res://lab/flat/department_under.tscn" id="8_under"]
+[ext_resource type="PackedScene" path="res://lab/flat/department_layer.tscn" id="9_layer"]
+
+[node name="DepartmentAct" type="Node3D"]
+script = ExtResource("1_shot")
+environment_overrides = {
+"background_color": Color(0.9255, 0.9176, 0.902, 1),
+"fog_enabled": false,
+"glow_enabled": false
+}
+film_overrides = {"aberration_px": 0.0, "directional_blur_x_start": 0.415, "grain_strength": 0.005, "vignette_strength": 0.0}
+flat_layer = ExtResource("9_layer")
+flat_clock = NodePath("Timeline")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Under" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Layer" parent="Under" instance=ExtResource("8_under")]
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+script = ExtResource("3_orbit")
+target = Vector3(0, 5, 0)
+elevation_deg = 0.0
+distance = 34.37
+frame_height = 12.79
+
+[node name="Plate" type="MeshInstance3D" parent="Camera" node_paths=PackedStringArray("source")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+script = ExtResource("4_plate")
+source = NodePath("../../Under")
+scene_referred = true
+
+[node name="BoardLight" type="AreaLight3D" parent="."]
+light_energy = 40.0
+light_cull_mask = 1043455
+light_specular = 0.0
+shadow_enabled = true
+shadow_opacity = 0.2
+shadow_blur = 3.0
+shadow_caster_mask = 4294965247
+area_size = Vector2(5, 5)
+area_range = 60.0
+script = ExtResource("3_orbit")
+target = Vector3(0.7, 12.0, -2.6)
+azimuth_deg = -80.0
+elevation_deg = -30.0
+distance = 5.0
+
+[node name="FillLight" type="AreaLight3D" parent="."]
+light_energy = 1.0
+light_cull_mask = 1043455
+light_specular = 0.0
+area_size = Vector2(12, 12)
+area_range = 60.0
+script = ExtResource("3_orbit")
+target = Vector3(3.776, 5, 0)
+azimuth_deg = 25.0
+elevation_deg = 15.0
+distance = 18.0
+
+[node name="BevelLight" type="AreaLight3D" parent="."]
+transform = Transform3D(0.767, 0.603, -0.221, 0, 0.344, 0.939, 0.642, -0.72, 0.264, -1.2, 16.26, -0.94)
+light_color = Color(1, 0.99, 0.97, 1)
+light_energy = 90.0
+light_cull_mask = 2
+area_size = Vector2(24, 6)
+area_range = 60.0
+
+[node name="CardLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.65362, -0.12829, 0.74587, 0.00000, 0.98553, 0.16952, -0.75682, 0.11080, -0.64416, 0, 0, 0)
+light_color = Color(1, 0.975, 0.945, 1)
+light_energy = 0.72
+light_cull_mask = 1024
+sky_mode = 1
+editor_description = "主光在被摄物背后，偏右偏上（80s、112s：右侧面最亮）。只照卡片，散射模型在 card_resin 里。 卡片单独一层（第 11 层），另外三盏灯不照卡片。F8 第四轮：光色略暖、能量 0.8 → 0.72，五科卡片链和原片同位置的颜色到 ±5（docs/lab-notes/F8-molecule-studio.md §10）。"
+
+[node name="Stacks" type="Node3D" parent="."]
+
+[node name="ChainRig" type="Node3D" parent="."]
+transform = Transform3D(0.00965, 0, 0, 0, 0.00965, 0, 0, 0, 0.0001, -9.264, 10.211, 6.37)
+
+[node name="Chain" type="Node3D" parent="ChainRig"]
+script = ExtResource("5_chain")
+card_material = ExtResource("6_resin")
+depth_slant = Vector2(-0.85, -0.25)
+stack_first_a = 5.0
+stack_first_b = 1.0
+scene_referred = true
+material_priority = 5
+card_layers = 1024
+
+[node name="Timeline" type="Node" parent="." node_paths=PackedStringArray("under", "plate_source", "chain", "stacks")]
+script = ExtResource("7_timeline")
+under = NodePath("../Under/Layer")
+plate_source = NodePath("../Under")
+chain = NodePath("../ChainRig/Chain")
+stacks = NodePath("../Stacks")

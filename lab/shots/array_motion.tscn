@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://lab/archive_array.gd" id="4_array"]
+[ext_resource type="Script" path="res://lab/archive_cassette.gd" id="5_cassette"]
+[ext_resource type="Script" path="res://lab/solved_camera.gd" id="6_camera"]
+[ext_resource type="Material" path="res://lab/materials/baked_light_motion_v.tres" id="7_baked"]
+[ext_resource type="Material" path="res://lab/materials/label_ink.tres" id="9_label"]
+[ext_resource type="Material" path="res://lab/materials/baked_light_pulled_motion.tres" id="10_pulled"]
+[ext_resource type="Script" path="res://lab/array_timeline.gd" id="12_timeline"]
+
+[node name="ArrayMotion" type="Node3D"]
+script = ExtResource("1_shot")
+environment_overrides = {"fog_depth_begin": 300.0,"fog_depth_end": 400.0,"fog_light_color": Color(0.9216, 0.902, 0.8863, 1),"fog_light_energy": 1.0,"glow_enabled": false}
+film_overrides = {"aberration_px": 0.0,"grain_strength": 0.005,"tone_bypass": true,"vignette_strength": 0.0}
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+script = ExtResource("6_camera")
+solve_file = ""
+
+[node name="Array" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("4_array")
+cover_material = ExtResource("7_baked")
+block_material = ExtResource("7_baked")
+fastener_material = ExtResource("7_baked")
+fastener_slot_material = ExtResource("7_baked")
+layout_file = "res://tools/blender/shots/motion_24_27.json"
+bake_file = "res://assets/local/cassette/bake_motion_v_lf.png"
+bake_file_b = "res://assets/local/cassette/bake_motion_cone_lf.png"
+label_material = ExtResource("9_label")
+
+[node name="Cassette" type="Node3D" parent="."]
+script = ExtResource("5_cassette")
+bake_file = "res://assets/local/cassette/bake_0026_pulled.png"
+baked_material = ExtResource("10_pulled")
+decrypt_marks_visible = false
+label_gain = Vector3(1.146, 1.203, 1.318)
+
+[node name="Timeline" type="Node" parent="." node_paths=PackedStringArray("camera", "array", "cassette")]
+script = ExtResource("12_timeline")
+camera = NodePath("../Camera")
+array = NodePath("../Array")
+cassette = NodePath("../Cassette")

@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/flat/index_founder_under.gd" id="1_layer"]
+
+[node name="IndexFounderUnder" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_layer")
+tempo = 0

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/shots/opening_act.tscn" id="1_base"]
+
+[node name="OpeningActFinal" instance=ExtResource("1_base")]
+
+[node name="Array" parent="."]
+layout_file = "res://tools/blender/shots/motion_24_27_final.json"
+bake_file = "res://assets/local/opening/bake_clean_final.png"
+bake_file_b = "res://assets/local/cassette/bake_motion_v_final_lf.png"
+
+[node name="Extra" parent="."]
+bake_file = "res://assets/local/opening/bake_clean_extra_final.png"
+
+[node name="ArrayHold" parent="."]
+motion_file = "res://tools/blender/shots/motion_24_27_final.json"
+
+[node name="Timeline" parent="."]
+motion_file = "res://tools/blender/shots/motion_24_27_final.json"

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/vitrine/components/label_strip.gd" id="1_strip"]
+
+[node name="LabelStrip" type="Node3D"]
+script = ExtResource("1_strip")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+
+[node name="Text" type="Label3D" parent="."]

@@ -1,0 +1,59 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/frosted_resin_translucent.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/top_color = Color(0.84, 0.78, 0.72, 1)
+shader_parameter/bottom_color = Color(0.84, 0.78, 0.72, 1)
+shader_parameter/gradient_bottom = 2.533
+shader_parameter/gradient_top = 3.333
+shader_parameter/gradient_curve = 1.0
+shader_parameter/roughness = 0.55
+shader_parameter/specular = 0.08
+shader_parameter/sss_strength = 0.0
+shader_parameter/wrap = 0.0
+shader_parameter/wrap_color = Color(0.95, 0.86, 0.76, 1)
+shader_parameter/transmit_color = Color(1, 1, 1, 1)
+shader_parameter/forward_scale = 0.0
+shader_parameter/forward_power = 3.0
+shader_parameter/forward_distortion = 0.3
+shader_parameter/diffuse_transmission = 1.0
+shader_parameter/edge_thinning = 0.0
+shader_parameter/face_alpha = 1.0
+shader_parameter/layer_tint = Vector3(0.86, 0.84, 0.82)
+shader_parameter/layer_step = 97.3
+shader_parameter/layer_k_weight = 2.0
+shader_parameter/transmit_top = 0.3
+shader_parameter/top_face_strength = 1.0
+shader_parameter/top_face_color = Color(0.9, 0.86, 0.82, 1)
+shader_parameter/band_gain = 0.95
+shader_parameter/band_y = Vector2(190, 250)
+shader_parameter/gap_occlusion = 0.55
+shader_parameter/gap_top = 3.333
+shader_parameter/gap_depth = 1.0
+shader_parameter/gap_curve = 0.45
+shader_parameter/end_strength = 1.0
+shader_parameter/end_top_near = Color(0.9098, 0.8667, 0.8235, 1)
+shader_parameter/end_top_far = Color(0.8392, 0.7843, 0.7294, 1)
+shader_parameter/end_bottom_near = Color(0.9725, 0.9490, 0.9255, 1)
+shader_parameter/end_bottom_far = Color(0.8784, 0.8314, 0.7765, 1)
+shader_parameter/end_ramp_y = Vector2(100, 480)
+shader_parameter/end_k_length_near = 8.0
+shader_parameter/end_k_length_far = 8.0
+shader_parameter/end_band_h = Vector2(42, 72)
+shader_parameter/end_band_soft = 3.0
+shader_parameter/end_band_gain = 0.04
+shader_parameter/end_glow_front = 0.4
+shader_parameter/end_glow_top = 0.3
+shader_parameter/end_glow_length = 70.0
+shader_parameter/end_glow_tint = Color(1, 0.95, 0.88, 1)
+shader_parameter/edge_rim = Vector3(0.12, 0.11, 0.1)
+shader_parameter/edge_rim_length = 28.0
+shader_parameter/streak_amount = 0.15
+shader_parameter/core_color = Color(1, 0.86, 0.68, 1)
+shader_parameter/core_band_energy = 1.0
+shader_parameter/core_band_y = Vector2(2.3, 3.33)
+shader_parameter/core_line_energy = 4.0
+shader_parameter/core_line_z = Vector2(-0.05, 0.06)
+shader_parameter/core_line_soft = 0.03

@@ -1,0 +1,166 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://lab/orbit_mount.gd" id="3_orbit"]
+[ext_resource type="Script" path="res://addons/vitrine/mesh/rounded_box_mesh.gd" id="4_rbox"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/glass_slab.tres" id="5_slab"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/panel_board.tres" id="6_board"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/glass_bead.tres" id="7_bead"]
+[ext_resource type="Script" path="res://lab/glass_molecule.gd" id="8_molecule"]
+[ext_resource type="PackedScene" path="res://addons/vitrine/components/label_strip.tscn" id="9_strip"]
+
+[sub_resource type="PrimitiveMesh" id="RoundedBox_slab"]
+script = ExtResource("4_rbox")
+size = Vector3(14.8, 10, 0.2)
+radius = 0.1
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(14.4, 9.6, 0.05)
+
+[sub_resource type="TextMesh" id="TextMesh_info"]
+text = "INFO"
+font_size = 64
+pixel_size = 0.0219
+depth = 0.12
+curve_step = 0.25
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_info"]
+roughness = 0.5
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.6
+
+[node name="Panel" type="Node3D"]
+script = ExtResource("1_shot")
+golden_frame = "pv_0138.png"
+environment_overrides = {
+"background_color": Color(0.9255, 0.9176, 0.902, 1),
+"fog_depth_begin": 70.0,
+"fog_depth_end": 120.0,
+"fog_light_color": Color(0.9255, 0.9176, 0.902, 1),
+"fog_light_energy": 2.541,
+"glow_hdr_threshold": 12.0
+}
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+script = ExtResource("3_orbit")
+target = Vector3(0, 5, 0)
+elevation_deg = 0.0
+distance = 34.37
+frame_height = 12.79
+
+[node name="BoardLight" type="AreaLight3D" parent="."]
+light_energy = 40.0
+light_specular = 0.0
+shadow_enabled = true
+shadow_opacity = 0.2
+shadow_blur = 3.0
+area_size = Vector2(5, 5)
+area_range = 60.0
+script = ExtResource("3_orbit")
+target = Vector3(0.7, 5.5, -2.6)
+azimuth_deg = -70.0
+elevation_deg = 20.0
+distance = 4.5
+
+[node name="FillLight" type="AreaLight3D" parent="."]
+light_energy = 1.0
+light_specular = 0.0
+area_size = Vector2(12, 12)
+area_range = 60.0
+script = ExtResource("3_orbit")
+target = Vector3(3.776, 5, 0)
+azimuth_deg = 25.0
+elevation_deg = 15.0
+distance = 18.0
+
+[node name="BevelLight" type="AreaLight3D" parent="."]
+transform = Transform3D(0.767, 0.603, -0.221, 0, 0.344, 0.939, 0.642, -0.72, 0.264, -1.2, 16.26, -0.94)
+light_color = Color(1, 0.99, 0.97, 1)
+light_energy = 90.0
+light_cull_mask = 2
+area_size = Vector2(24, 6)
+area_range = 60.0
+
+[node name="PanelRig" type="Node3D" parent="."]
+transform = Transform3D(0.76694, 0, -0.64172, 0, 1, 0, 0.64172, 0, 0.76694, 3.776, 5.009, 0)
+
+[node name="Slab" type="MeshInstance3D" parent="PanelRig"]
+layers = 3
+cast_shadow = 0
+mesh = SubResource("RoundedBox_slab")
+surface_material_override/0 = ExtResource("5_slab")
+
+[node name="Board" type="MeshInstance3D" parent="PanelRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
+mesh = SubResource("BoxMesh_board")
+surface_material_override/0 = ExtResource("6_board")
+
+[node name="Info" type="MeshInstance3D" parent="PanelRig"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.66, -2.74, -0.5)
+cast_shadow = 0
+mesh = SubResource("TextMesh_info")
+surface_material_override/0 = SubResource("StandardMaterial3D_info")
+
+[node name="Molecule" type="Node3D" parent="PanelRig"]
+script = ExtResource("8_molecule")
+atoms = PackedVector3Array(0.309, 2.354, 0.9, 4.988, 1.459, 2.3, 4.367, 0.143, 2.8, 5.138, -1.807, 1.6, 0.653, -2.643, 0.9, -2.087, 0.088, 0.75)
+bonds = PackedInt32Array(0, 1, 0, 5, 5, 4, 4, 3, 3, 1, 1, 2)
+bond_radii = PackedFloat32Array(0.075, 0.075, 0.075, 0.075, 0.075, 0.14)
+atom_radius = 0.5
+atom_radii = PackedFloat32Array(0.46, 0.62, 0.6, 0.49, 0.46, 0.44)
+neck_radius = 0.2
+neck_length = 0.35
+material = ExtResource("7_bead")
+layers = 3
+
+[node name="StructuralStudies" parent="PanelRig" instance=ExtResource("9_strip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, -0.731, 1.3)
+text = "STRUCTURAL
+STUDIES"
+size = Vector2(5.596, 1.257)
+text_size = 0.64
+line_spacing = -0.36
+alignment = 0
+color = Color(0.06, 0.075, 0.07, 1)
+padding = 0.63
+thickness = 0.04
+
+[node name="StructuralBar" parent="PanelRig" instance=ExtResource("9_strip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.347, -0.737, 1.3)
+text = ""
+size = Vector2(0.246, 1.258)
+color = Color(0.06, 0.075, 0.07, 1)
+thickness = 0.04
+
+[node name="SectionProfile" parent="PanelRig" instance=ExtResource("9_strip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.484, 3.408, 0.5)
+text = "SECTION  PROFILE"
+size = Vector2(4.751, 0.349)
+color = Color(0.95, 0.95, 0.94, 1)
+text_color = Color(0.161, 0.192, 0.184, 1)
+text_size = 0.2
+alignment = 0
+padding = 0.27
+thickness = 0.06
+
+[node name="GeneralAccess" parent="PanelRig" instance=ExtResource("9_strip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.467, 3.289, 0.4)
+text = "GENERAL ACCESS CONTENT"
+size = Vector2(2.512, 0.242)
+style = 1
+text_color = Color(0.161, 0.192, 0.184, 1)
+text_size = 0.13
+outline_width = 0.018
+
+[node name="RhineLab" parent="PanelRig" instance=ExtResource("9_strip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.467, 2.879, 0.4)
+text = "RHINE LAB.LLC."
+size = Vector2(2.512, 0.263)
+color = Color(0.42, 0.42, 0.41, 1)
+text_size = 0.2

@@ -1,0 +1,48 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/glass_cover.gdshader" id="1_cover"]
+
+[resource]
+shader = ExtResource("1_cover")
+shader_parameter/frost_radius_min = 0.02
+shader_parameter/frost_spread = 0.8
+shader_parameter/frost_radius = 0.16
+shader_parameter/frost_transmit = Vector3(0.74, 0.74, 0.74)
+shader_parameter/frost_scatter = Vector3(0.264, 0.253, 0.246)
+shader_parameter/far_color = Color(0.922, 0.902, 0.886, 1)
+shader_parameter/far_veil = 1.0
+shader_parameter/far_start = 0.6
+shader_parameter/far_end = 1.0
+shader_parameter/roughness_frost = 0.5
+shader_parameter/refraction = 0.002
+shader_parameter/roughness_clear = 0.04
+shader_parameter/clear_transmit = Vector3(0.86, 0.86, 0.85)
+shader_parameter/clear_scatter = Vector3(0.15, 0.14, 0.13)
+shader_parameter/band_start = 190.0
+shader_parameter/band_end = 270.0
+shader_parameter/band_gain_frost = Vector3(0.95, 0.95, 0.95)
+shader_parameter/band_gain_clear = Vector3(0.97, 0.97, 0.97)
+shader_parameter/edge_frost = Color(0.941, 0.933, 0.91, 1)
+shader_parameter/edge_clear = Color(0.863, 0.835, 0.824, 1)
+shader_parameter/edge_back_gain = 1.02
+shader_parameter/seam_h = 78.0
+shader_parameter/top_frost = Color(0.91, 0.9, 0.878, 1)
+shader_parameter/top_clear = Color(0.835, 0.784, 0.753, 1)
+shader_parameter/line_color = Color(0.34, 0.27, 0.2, 1)
+shader_parameter/line_strength = 0.45
+shader_parameter/line_wall_min = 0.5
+shader_parameter/line_down_full = -0.18
+shader_parameter/line_down_none = -0.02
+shader_parameter/pit_clear = Color(0.58, 0.54, 0.49, 1)
+shader_parameter/pit_through = Vector3(0.62, 0.58, 0.54)
+shader_parameter/pit_gap_a = Vector2(1703, 1721)
+shader_parameter/pit_gap_b = Vector2(1768, 1797)
+shader_parameter/pit_gap_soft = 3.0
+shader_parameter/frost_true_normal = 0.6
+shader_parameter/f0 = 0.04
+shader_parameter/specular = 0.5
+shader_parameter/reveal_bottom = 0.0
+shader_parameter/reveal_top = 3.333
+shader_parameter/reveal_feather = 0.24
+shader_parameter/anchor_in = 0.0
+shader_parameter/anchor_out = 0.83

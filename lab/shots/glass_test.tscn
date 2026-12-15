@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://lab/orbit_mount.gd" id="3_orbit"]
+[ext_resource type="Script" path="res://lab/archive_array.gd" id="4_array"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/frosted_resin.tres" id="5_resin"]
+[ext_resource type="Material" path="res://lab/materials/fastener_metal.tres" id="6_metal"]
+[ext_resource type="Shader" path="res://lab/shots/glass_test_plate.gdshader" id="7_plate"]
+[ext_resource type="Material" path="res://lab/materials/fastener_slot.tres" id="20_slot"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_plate"]
+size = Vector3(3.6, 2.6, 0.04)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_frosted"]
+shader = ExtResource("7_plate")
+shader_parameter/frost = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_clear"]
+shader = ExtResource("7_plate")
+shader_parameter/frost = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_label"]
+size = Vector3(1.4, 0.28, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_label"]
+albedo_color = Color(0.16, 0.19, 0.18, 1)
+roughness = 0.6
+
+[node name="GlassTest" type="Node3D"]
+script = ExtResource("1_shot")
+sss_scale = 0.35
+sss_depth_scale = 0.05
+environment_overrides = {
+"fog_depth_begin": 26.0,
+"fog_depth_end": 50.0
+}
+viewport_overrides = {
+"use_taa": true
+}
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+script = ExtResource("3_orbit")
+target = Vector3(0, 4, 0)
+elevation_deg = 20.0
+distance = 22.0
+frame_height = 8.0
+
+[node name="BackLight" type="AreaLight3D" parent="."]
+light_color = Color(1, 0.97, 0.93, 1)
+light_energy = 2.5
+area_size = Vector2(40, 12)
+area_range = 60.0
+script = ExtResource("3_orbit")
+target = Vector3(0, 2, 0)
+azimuth_deg = 180.0
+elevation_deg = 45.0
+distance = 25.0
+
+[node name="TransmitSun" type="DirectionalLight3D" parent="."]
+light_color = Color(1, 0.96, 0.9, 1)
+light_angular_distance = 2.0
+shadow_enabled = true
+script = ExtResource("3_orbit")
+azimuth_deg = 180.0
+elevation_deg = 40.0
+distance = 10.0
+
+[node name="Cassettes" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(0.62932, 0, 0.777146, 0, 1, 0, -0.777146, 0, 0.62932, 0, 0.367, 0)
+script = ExtResource("4_array")
+cover_material = ExtResource("5_resin")
+frame_material = ExtResource("5_resin")
+block_material = ExtResource("5_resin")
+fastener_material = ExtResource("6_metal")
+fastener_slot_material = ExtResource("20_slot")
+channel_count = 5
+channel_pitch = 5.1
+cassettes_per_channel = 30
+cassette_pitch = 0.85
+wave_across_amplitude = 0.5
+wave_across_length = 30.0
+wave_along_amplitude = 0.8
+wave_along_length = 24.0
+wave_along_phase = 0.5
+
+[node name="Plates" type="Node3D" parent="."]
+script = ExtResource("3_orbit")
+target = Vector3(0, 4, 0)
+elevation_deg = 20.0
+distance = 8.0
+
+[node name="FrostedPlate" type="MeshInstance3D" parent="Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.95, 0, 0)
+mesh = SubResource("BoxMesh_plate")
+surface_material_override/0 = SubResource("ShaderMaterial_frosted")
+
+[node name="Label" type="MeshInstance3D" parent="Plates/FrostedPlate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.85, 0.06)
+mesh = SubResource("BoxMesh_label")
+surface_material_override/0 = SubResource("StandardMaterial3D_label")
+
+[node name="ClearPlate" type="MeshInstance3D" parent="Plates"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 0)
+mesh = SubResource("BoxMesh_plate")
+surface_material_override/0 = SubResource("ShaderMaterial_clear")

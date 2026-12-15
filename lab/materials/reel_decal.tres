@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/film_xray.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/clear_gamma = 0.6
+shader_parameter/strength = 1.0
+shader_parameter/reveal_bottom = -100.0
+shader_parameter/reveal_top = 100.0
+shader_parameter/reveal_feather = 0.01

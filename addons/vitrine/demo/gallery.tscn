@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://addons/vitrine/demo/gallery.gd" id="1_gallery"]
+[ext_resource type="PackedScene" path="res://addons/vitrine/stage/stage.tscn" id="2_stage"]
+
+[node name="Gallery" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gallery")
+
+[node name="VtStage" parent="." instance=ExtResource("2_stage")]
+layout_mode = 1

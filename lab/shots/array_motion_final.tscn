@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/shots/array_motion_quick2.tscn" id="1_base"]
+
+[node name="ArrayMotionFinal" instance=ExtResource("1_base")]
+
+[node name="Array" parent="."]
+layout_file = "res://tools/blender/shots/motion_24_27_final.json"
+bake_file = "res://assets/local/cassette/bake_motion_v_final_lf.png"
+bake_file_b = "res://assets/local/cassette/bake_motion_cone_final_lf.png"
+bake_file_c = "res://assets/local/cassette/bake_motion_up_final_lf.png"
+
+[node name="Timeline" parent="."]
+motion_file = "res://tools/blender/shots/motion_24_27_final.json"

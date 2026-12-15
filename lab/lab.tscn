@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dqgyrcim7omai"]
+
+[ext_resource type="PackedScene" path="res://addons/vitrine/stage/stage.tscn" id="1_stage"]
+[ext_resource type="Script" uid="uid://c2q3spaik4v21" path="res://lab/lab.gd" id="2_lab"]
+[ext_resource type="Shader" uid="uid://dle4i1ctp3rtk" path="res://lab/compare.gdshader" id="3_compare"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_compare"]
+shader = ExtResource("3_compare")
+
+[node name="Lab" instance=ExtResource("1_stage")]
+script = ExtResource("2_lab")
+
+[node name="Compare" type="TextureRect" parent="Stage" unique_id=195225096]
+visible = false
+material = SubResource("ShaderMaterial_compare")
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Hud" type="Label" parent="." unique_id=990006304]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 900.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(0.16, 0.19, 0.18, 1)

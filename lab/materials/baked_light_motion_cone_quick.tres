@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/baked_light.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/fade_strength = 1.0
+shader_parameter/fade_center = Vector2(0.703, 0.272)
+shader_parameter/fade_axes = Vector4(0.429, 1.349, 0.762, 0.329)
+shader_parameter/fade_power = 2.550
+shader_parameter/fade_range = Vector2(0.040, 0.900)
+shader_parameter/fade_color = Color(0.9216, 0.902, 0.8863, 1)

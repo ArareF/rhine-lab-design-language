@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/film_transmit.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/anchor_in = 0.0
+shader_parameter/frost_gamma = 0.45
+shader_parameter/clear_gamma = 1.2
+shader_parameter/frost_tint = Vector3(1, 0.965, 0.93)
+shader_parameter/background = Color(0.922, 0.902, 0.886, 1)
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/reveal_bottom = 0.0
+shader_parameter/reveal_top = 3.333
+shader_parameter/reveal_feather = 0.24

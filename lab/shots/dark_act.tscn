@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://lab/dark_rings.gd" id="3_rings"]
+[ext_resource type="Script" path="res://lab/dark_act_timeline.gd" id="4_act"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/xray_shell_dark.tres" id="5_shell"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/solid_orange_dark.tres" id="6_orange"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/solid_white.tres" id="7_white"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/grid_floor_dark.tres" id="8_floor"]
+[ext_resource type="PackedScene" path="res://lab/flat/dark_layer.tscn" id="9_layer"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(80, 80)
+orientation = 2
+
+[node name="DarkAct" type="Node3D"]
+script = ExtResource("1_shot")
+environment_overrides = {"background_mode": 1,"background_color": Color(0, 0, 0, 1),"background_energy_multiplier": 1.0,"fog_enabled": false,"glow_enabled": false}
+film_overrides = {"aberration_px": 0.0,"grain_strength": 0.004,"tone_bypass": true,"vignette_strength": 0.0,"zoom_blur": 0.0}
+flat_layer = ExtResource("9_layer")
+flat_clock = NodePath("Timeline")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+far = 200.0
+
+[node name="Rings" type="Node3D" parent="."]
+
+[node name="Exploded" type="Node3D" parent="Rings"]
+script = ExtResource("3_rings")
+shell_material = ExtResource("5_shell")
+orange_material = ExtResource("6_orange")
+white_material = ExtResource("7_white")
+
+[node name="Floor" type="MeshInstance3D" parent="Rings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.075)
+mesh = SubResource("PlaneMesh_floor")
+material_override = ExtResource("8_floor")
+
+[node name="Timeline" type="Node" parent="." node_paths=PackedStringArray("camera", "rings", "exploded")]
+script = ExtResource("4_act")
+camera = NodePath("../Camera")
+rings = NodePath("../Rings")
+exploded = NodePath("../Rings/Exploded")
+floor_material = ExtResource("8_floor")

@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/cassette_letter.gdshader" id="1_shader"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1_shader")
+shader_parameter/dark_color = Color(0.42, 0.36, 0.3, 1)
+shader_parameter/light_color = Color(0.97, 0.95, 0.92, 1)
+shader_parameter/light_direction = Vector3(-0.3, 0.95, 0)
+shader_parameter/relief_range = 0.5
+shader_parameter/frost_alpha = 0.012
+shader_parameter/clear_alpha = 1.0
+shader_parameter/reveal_bottom = 0.0
+shader_parameter/reveal_top = 3.333
+shader_parameter/reveal_feather = 0.24

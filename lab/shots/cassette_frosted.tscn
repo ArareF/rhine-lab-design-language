@@ -1,0 +1,94 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://lab/orbit_mount.gd" id="3_orbit"]
+[ext_resource type="Script" path="res://lab/archive_array.gd" id="4_array"]
+[ext_resource type="Material" path="res://lab/materials/array_cover_box.tres" id="5_resin"]
+[ext_resource type="Material" path="res://lab/materials/fastener_metal.tres" id="6_metal"]
+[ext_resource type="Shader" path="res://addons/vitrine/post/focus_haze.gdshader" id="7_haze"]
+[ext_resource type="Script" path="res://lab/archive_cassette.gd" id="8_cassette"]
+[ext_resource type="Material" path="res://lab/materials/array_block_box.tres" id="9_corner"]
+[ext_resource type="Material" path="res://lab/materials/fastener_slot.tres" id="20_slot"]
+[ext_resource type="Script" path="res://lab/solved_camera.gd" id="21_camera"]
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_dof"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 50.0
+dof_blur_far_transition = 8.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 30.0
+dof_blur_near_transition = 3.0
+dof_blur_amount = 0.5
+
+[sub_resource type="QuadMesh" id="QuadMesh_haze"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_haze"]
+render_priority = 1
+shader = ExtResource("7_haze")
+shader_parameter/haze_color = Color(0.922, 0.902, 0.89, 1)
+shader_parameter/haze_energy = 2.407
+shader_parameter/focus_distance = 38.4
+shader_parameter/clear_range = 6.0
+shader_parameter/near_ramp = 6.0
+shader_parameter/near_max = 0.75
+shader_parameter/far_ramp = 8.0
+shader_parameter/far_max = 0.05
+
+[node name="CassetteFrosted" type="Node3D"]
+script = ExtResource("1_shot")
+golden_frame = "pv_0031.png"
+sss_scale = 0.35
+sss_depth_scale = 0.05
+environment_overrides = {
+"ambient_light_color": Color(1, 0.985, 0.965, 1),
+"ambient_light_energy": 1.05,
+"ambient_light_sky_contribution": 0.0,
+"ambient_light_source": 2,
+"fog_depth_begin": 45.0,
+"fog_depth_end": 56.0,
+"glow_hdr_threshold": 9.0
+}
+viewport_overrides = {
+"use_taa": true
+}
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Camera" type="Camera3D" parent="."]
+attributes = SubResource("CameraAttributesPractical_dof")
+current = true
+script = ExtResource("21_camera")
+solve_file = "res://tools/blender/shots/holdout.json"
+solve_key = "31"
+
+[node name="FocusHaze" type="MeshInstance3D" parent="Camera"]
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_haze")
+surface_material_override/0 = SubResource("ShaderMaterial_haze")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+light_color = Color(0.9, 0.94, 1, 1)
+light_energy = 1.6
+script = ExtResource("3_orbit")
+azimuth_deg = 180.0
+elevation_deg = 8.0
+distance = 10.0
+
+[node name="Array" type="MultiMeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.95, 0)
+script = ExtResource("4_array")
+cover_material = ExtResource("5_resin")
+block_material = ExtResource("9_corner")
+fastener_material = ExtResource("6_metal")
+fastener_slot_material = ExtResource("20_slot")
+layout_file = "res://tools/blender/shots/0026.json"
+core_plates = {
+"-1,0": 0.6,
+"0,0": 1.0,
+"2,0": 1.0
+}
+
+[node name="Cassette" type="Node3D" parent="."]
+script = ExtResource("8_cassette")

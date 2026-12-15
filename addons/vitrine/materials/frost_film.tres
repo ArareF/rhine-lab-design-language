@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/frost_film.gdshader" id="1"]
+
+[resource]
+render_priority = 1
+shader = ExtResource("1")
+shader_parameter/backlit = 2.6
+shader_parameter/density_left = 0.85
+shader_parameter/milk_color = Color(0.965, 0.968, 0.965, 1)
+shader_parameter/density_span = Vector2(0.238, 0.243)

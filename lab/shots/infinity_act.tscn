@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://addons/vitrine/components/card_ribbon.gd" id="3_ribbon"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/resin_plate.tres" id="4_plate"]
+[ext_resource type="Script" path="res://lab/infinity_timeline.gd" id="5_timeline"]
+[ext_resource type="Script" path="res://addons/vitrine/components/screen_plate.gd" id="6_plate"]
+[ext_resource type="Script" path="res://lab/infinity_backdrop.gd" id="7_backdrop"]
+[ext_resource type="Script" path="res://lab/infinity_logo.gd" id="8_logo"]
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/flat_gap.gdshader" id="9_flat"]
+[ext_resource type="PackedScene" path="res://lab/flat/infinity_layer.tscn" id="11_layer"]
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/resin_bead.gdshader" id="12_bead"]
+
+[sub_resource type="ShaderMaterial" id="Flat"]
+render_priority = 0
+shader = ExtResource("9_flat")
+
+[sub_resource type="ShaderMaterial" id="Bead"]
+render_priority = 0
+shader = ExtResource("12_bead")
+
+[node name="InfinityAct" type="Node3D"]
+script = ExtResource("1_shot")
+environment_overrides = {"ambient_light_color": Color(1, 0.965, 0.93, 1), "ambient_light_energy": 0.33, "ambient_light_source": 2, "background_color": Color(0.937, 0.929, 0.914, 1), "fog_enabled": false, "glow_enabled": false, "reflected_light_source": 1}
+film_overrides = {"aberration_px": 0.0, "glitch_noise": 0.0, "glitch_scanline": 0.0, "glitch_side": 0.0, "glitch_slice_px": 0.0, "glitch_smear_px": 0.0, "glitch_split_px": 0.0, "glitch_wash": Vector4(0, 0, 0, 0), "grain_strength": 0.005, "tone_bypass": true, "vignette_strength": 0.0, "zoom_blur": 0.0}
+flat_layer = ExtResource("11_layer")
+flat_clock = NodePath("Timeline")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Under" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Backdrop" type="Control" parent="Under"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("7_backdrop")
+
+[node name="Flat" type="ColorRect" parent="Under"]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.937, 0.929, 0.914, 1)
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+fov = 18.0
+near = 0.05
+far = 200.0
+
+[node name="Plate" type="MeshInstance3D" parent="Camera" node_paths=PackedStringArray("source")]
+script = ExtResource("6_plate")
+source = NodePath("../../Under")
+
+[node name="Logo" type="Node3D" parent="Camera"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -27.5)
+visible = false
+script = ExtResource("8_logo")
+flat_material = SubResource("Flat")
+world_per_px = 0.008065
+
+[node name="BackLight" type="DirectionalLight3D" parent="."]
+light_energy = 0.28
+shadow_enabled = false
+
+[node name="Ribbon" type="Node3D" parent="."]
+script = ExtResource("3_ribbon")
+card_material = ExtResource("4_plate")
+bead_material = SubResource("Bead")
+card_count = 147
+card_size = Vector3(0.76, 0.585, 0.05)
+
+[node name="Timeline" type="Node" parent="." node_paths=PackedStringArray("camera", "ribbon", "back_light", "logo", "under_flat")]
+script = ExtResource("5_timeline")
+camera = NodePath("../Camera")
+ribbon = NodePath("../Ribbon")
+back_light = NodePath("../BackLight")
+logo = NodePath("../Camera/Logo")
+under_flat = NodePath("../Under/Flat")
+plate_material = ExtResource("4_plate")

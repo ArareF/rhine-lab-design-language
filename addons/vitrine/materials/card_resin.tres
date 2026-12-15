@@ -1,0 +1,29 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://addons/vitrine/shaders/card_resin.gdshader" id="1"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/scene_transmit = 0.2
+shader_parameter/albedo_color = Color(0.985, 1, 0.975, 1)
+shader_parameter/density_face = 60.0
+shader_parameter/density_frame = 200.0
+shader_parameter/frame_width = 0.035
+shader_parameter/frame_soft = 0.7
+shader_parameter/light_density = 2.0
+shader_parameter/side_shade = 0.3
+shader_parameter/side_light_span = 0.25
+shader_parameter/frame_guide = 0.8
+shader_parameter/layer_tint = Vector3(0.9, 0.88, 0.862)
+shader_parameter/layer_weight = 1.0
+shader_parameter/stack_pitch = 0.5
+shader_parameter/layers_self = 0.8
+shader_parameter/layers_per_behind = 1.1
+shader_parameter/behind_max = 4.2
+shader_parameter/ambient_light = Vector3(0.33, 0.318, 0.307)
+shader_parameter/ambient_reach = 0.02
+shader_parameter/ambient_floor = 0.5
+shader_parameter/ambient_layers = 2.0
+shader_parameter/forward_g = 0.45
+shader_parameter/forward_mix = 0.5

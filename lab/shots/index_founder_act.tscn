@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lab/shot.gd" id="1_shot"]
+[ext_resource type="Environment" path="res://addons/vitrine/env/studio_environment.tres" id="2_env"]
+[ext_resource type="Script" path="res://addons/vitrine/components/screen_plate.gd" id="3_plate"]
+[ext_resource type="Script" path="res://addons/vitrine/components/card_chain.gd" id="4_chain"]
+[ext_resource type="Material" path="res://addons/vitrine/materials/card_resin.tres" id="5_resin"]
+[ext_resource type="Script" path="res://lab/index_founder_timeline.gd" id="6_timeline"]
+[ext_resource type="PackedScene" path="res://lab/flat/index_founder_under.tscn" id="7_under"]
+[ext_resource type="PackedScene" path="res://lab/flat/index_founder_layer.tscn" id="8_layer"]
+
+[node name="IndexFounderAct" type="Node3D"]
+script = ExtResource("1_shot")
+environment_overrides = {"fog_enabled": false,"glow_enabled": false}
+film_overrides = {"aberration_px": 0.0,"grain_strength": 0.005,"tone_bypass": true,"vignette_strength": 0.0,"zoom_blur": 0.0}
+flat_layer = ExtResource("8_layer")
+flat_clock = NodePath("Timeline")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("2_env")
+
+[node name="Under" type="SubViewport" parent="."]
+disable_3d = true
+size = Vector2i(1920, 1080)
+render_target_update_mode = 4
+
+[node name="Layer" parent="Under" instance=ExtResource("7_under")]
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 960, -540, 2000)
+projection = 1
+current = true
+size = 1080.0
+near = 1.0
+far = 4000.0
+
+[node name="Plate" type="MeshInstance3D" parent="Camera" node_paths=PackedStringArray("source")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3000)
+script = ExtResource("3_plate")
+source = NodePath("../../Under")
+
+[node name="CardLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.65362, -0.12829, 0.74587, 0.00000, 0.98553, 0.16952, -0.75682, 0.11080, -0.64416, 0, 0, 0)
+light_energy = 0.8
+sky_mode = 1
+editor_description = "主光在被摄物背后，偏右偏上（80s、112s：右侧面最亮）。只照卡片，散射模型在 card_resin 里。"
+
+[node name="Chain" type="Node3D" parent="."]
+script = ExtResource("4_chain")
+card_material = ExtResource("5_resin")
+depth_slant = Vector2(-0.85, -0.25)
+stack_first_a = 2.0
+stack_first_b = 2.0
+
+[node name="Timeline" type="Node" parent="." node_paths=PackedStringArray("plate", "under", "chain")]
+script = ExtResource("6_timeline")
+plate = NodePath("../Camera/Plate")
+under = NodePath("../Under/Layer")
+chain = NodePath("../Chain")

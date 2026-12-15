@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://lab/shots/array_motion_quick2.tscn" id="1_motion"]
+[ext_resource type="PackedScene" path="res://lab/flat/array_motion_layer.tscn" id="2_layer"]
+
+[node name="ArrayMotionFlat" instance=ExtResource("1_motion")]
+flat_layer = ExtResource("2_layer")
+flat_clock = NodePath("Timeline")
